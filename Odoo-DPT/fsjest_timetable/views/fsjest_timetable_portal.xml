@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_fsjest_timetable_page" name="FSJEST Timetable Page">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h2>Timetable</h2>
+                <table class="table table-sm table-hover">
+                    <thead>
+                        <tr>
+                            <th>Semester</th>
+                            <th>Publication</th>
+                            <th>Room</th>
+                            <th>Slot</th>
+                            <th>Date</th>
+                            <th>Pattern</th>
+                            <th>Weekday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="sessions" t-as="s">
+                            <tr>
+                                <td><t t-esc="s.semester_id.display_name"/></td>
+                                <td><t t-esc="s.publication_id.display_name"/></td>
+                                <td><t t-esc="s.room_id.display_name"/></td>
+                                <td><t t-esc="s.slot_id.display_name"/></td>
+                                <td><t t-esc="s.date"/></td>
+                                <td><t t-esc="s.week_pattern_id.display_name"/></td>
+                                <td><t t-esc="dict(s._fields['weekday'].selection).get(s.weekday)"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

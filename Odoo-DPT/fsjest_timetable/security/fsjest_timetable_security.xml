@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="group_fsjest_super_admin" model="res.groups">
+            <field name="name">FSJEST Super Admin</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_fsjest_planning" model="res.groups">
+            <field name="name">FSJEST Planning</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_planning_user" model="res.groups">
+            <field name="name">FSJEST Planning User</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="implied_ids" eval="[(4, ref('fsjest_timetable.group_fsjest_planning'))]"/>
+        </record>
+
+        <record id="group_planning_manager" model="res.groups">
+            <field name="name">FSJEST Planning Manager</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="implied_ids" eval="[(4, ref('fsjest_timetable.group_planning_user'))]"/>
+        </record>
+
+        <record id="group_fsjest_logistics" model="res.groups">
+            <field name="name">FSJEST Logistics</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_fsjest_teacher_portal" model="res.groups">
+            <field name="name">FSJEST Teacher Portal</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+        </record>
+
+        <record id="group_fsjest_student_portal" model="res.groups">
+            <field name="name">FSJEST Student Portal</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="report_timetable_group" model="ir.actions.report">
+            <field name="name">Emploi du temps par Groupe</field>
+            <field name="model">fsjest.group</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">fsjest_timetable.report_timetable_group_document</field>
+            <field name="report_file">fsjest_timetable.report_timetable_group_document</field>
+            <field name="print_report_name">'Emploi du temps - %s' % (object.display_name)</field>
+        </record>
+    </data>
+</odoo>

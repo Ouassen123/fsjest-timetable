@@ -1,0 +1,1212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_fsjest_semester_tree" model="ir.ui.view">
+            <field name="name">fsjest.semester.tree</field>
+            <field name="model">fsjest.semester</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_semester_form" model="ir.ui.view">
+            <field name="name">fsjest.semester.form</field>
+            <field name="model">fsjest.semester</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button
+                            name="action_export_published_xlsx"
+                            type="object"
+                            string="Export Excel (Published)"
+                            groups="fsjest_timetable.group_planning_manager"
+                        />
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_time_slot_tree" model="ir.ui.view">
+            <field name="name">fsjest.time_slot.tree</field>
+            <field name="model">fsjest.time_slot</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <header>
+                        <button
+                            name="%(action_generate_standard_time_slots)d"
+                            type="action"
+                            string="Generate 09:00-17:00 Slots"
+                            class="btn-primary"
+                        />
+                    </header>
+                    <field name="sequence"/>
+                    <field name="name"/>
+                    <field name="start_hour"/>
+                    <field name="end_hour"/>
+                    <field name="duration_minutes"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_generate_standard_time_slots" model="ir.actions.server">
+            <field name="name">Generate 09:00-17:00 Slots</field>
+            <field name="model_id" ref="model_fsjest_time_slot"/>
+            <field name="binding_model_id" ref="model_fsjest_time_slot"/>
+            <field name="binding_type">action</field>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">env['fsjest.time_slot'].generate_standard_slots()</field>
+        </record>
+
+        <record id="view_fsjest_generate_time_slots_wizard_form" model="ir.ui.view">
+            <field name="name">fsjest.generate_time_slots_wizard.form</field>
+            <field name="model">fsjest.generate_time_slots_wizard</field>
+            <field name="arch" type="xml">
+                <form string="Generate Time Slots">
+                    <footer>
+                        <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fsjest_generate_time_slots_wizard" model="ir.actions.act_window">
+            <field name="name">Generate 09:00-17:00 Slots</field>
+            <field name="res_model">fsjest.generate_time_slots_wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_fsjest_demo_data_wizard_form" model="ir.ui.view">
+            <field name="name">fsjest.demo_data_wizard.form</field>
+            <field name="model">fsjest.demo_data_wizard</field>
+            <field name="arch" type="xml">
+                <form string="Generate Demo Data">
+                    <sheet>
+                        <group>
+                            <field name="student_count"/>
+                        </group>
+                        <footer>
+                            <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                            <button string="Cancel" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fsjest_demo_data_wizard" model="ir.actions.act_window">
+            <field name="name">Generate Demo Data</field>
+            <field name="res_model">fsjest.demo_data_wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_fsjest_demo_master_data_wizard_form" model="ir.ui.view">
+            <field name="name">fsjest.demo_master_data_wizard.form</field>
+            <field name="model">fsjest.demo_master_data_wizard</field>
+            <field name="arch" type="xml">
+                <form string="Generate Demo Masters">
+                    <sheet>
+                        <group>
+                            <field name="academic_year"/>
+                            <field name="students_per_master"/>
+                        </group>
+                        <footer>
+                            <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                            <button string="Cancel" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fsjest_demo_master_data_wizard" model="ir.actions.act_window">
+            <field name="name">Generate Demo Masters</field>
+            <field name="res_model">fsjest.demo_master_data_wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_fsjest_master_tree" model="ir.ui.view">
+            <field name="name">fsjest.master.tree</field>
+            <field name="model">fsjest.master</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="academic_year"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="department_id"/>
+                    <field name="master_type"/>
+                    <field name="student_count"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_master_form" model="ir.ui.view">
+            <field name="name">fsjest.master.form</field>
+            <field name="model">fsjest.master</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="academic_year"/>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="name_ar"/>
+                            <field name="department_id"/>
+                            <field name="master_type"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="student_ids">
+                                <tree>
+                                    <field name="partner_id"/>
+                                    <field name="payment_date"/>
+                                    <field name="is_paid"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <group>
+                            <field name="session_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="semester_id"/>
+                                    <field name="planning_mode"/>
+                                    <field name="week_pattern_id"/>
+                                    <field name="weekday"/>
+                                    <field name="slot_id"/>
+                                    <field name="date"/>
+                                    <field name="room_id"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_master_session_tree" model="ir.ui.view">
+            <field name="name">fsjest.master_session.tree</field>
+            <field name="model">fsjest.master_session</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="master_id"/>
+                    <field name="semester_id"/>
+                    <field name="planning_mode"/>
+                    <field name="week_pattern_id"/>
+                    <field name="weekday"/>
+                    <field name="slot_id"/>
+                    <field name="date"/>
+                    <field name="room_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_master_session_form" model="ir.ui.view">
+            <field name="name">fsjest.master_session.form</field>
+            <field name="model">fsjest.master_session</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="master_id"/>
+                            <field name="semester_id"/>
+                            <field name="teacher_ids" widget="many2many_tags"/>
+                            <field name="available_room_ids" invisible="1"/>
+                            <field name="room_id" domain="[('id','in', available_room_ids)]"/>
+                        </group>
+                        <group>
+                            <field name="planning_mode"/>
+                            <field name="week_pattern_id" invisible="planning_mode != 'pattern'"/>
+                            <field name="weekday" invisible="planning_mode != 'pattern'"/>
+                            <field name="slot_id"/>
+                            <field name="date" invisible="planning_mode != 'dated'"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="override_conflict"/>
+                            <field name="override_reason" invisible="not override_conflict"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fsjest_master_session" model="ir.actions.act_window">
+            <field name="name">Master Sessions</field>
+            <field name="res_model">fsjest.master_session</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_fsjest_master" model="ir.actions.act_window">
+            <field name="name">Masters</field>
+            <field name="res_model">fsjest.master</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="view_fsjest_timetable_grid_wizard_form" model="ir.ui.view">
+            <field name="name">fsjest.timetable_grid_wizard.form</field>
+            <field name="model">fsjest.timetable_grid_wizard</field>
+            <field name="arch" type="xml">
+                <form string="Timetable Grid">
+                    <sheet>
+                        <group>
+                            <field name="semester_id"/>
+                            <field name="week_pattern_id"/>
+                        </group>
+                        <group>
+                            <field name="show_draft"/>
+                            <field name="show_published"/>
+                            <field name="include_dated"/>
+                        </group>
+
+                        <field name="line_ids" nolabel="1">
+                            <tree create="0" edit="0" delete="0">
+                                <field name="slot_id"/>
+                                <field name="day_0" widget="html" string="Lundi"/>
+                                <field name="day_1" widget="html" string="Mardi"/>
+                                <field name="day_2" widget="html" string="Mercredi"/>
+                                <field name="day_3" widget="html" string="Jeudi"/>
+                                <field name="day_4" widget="html" string="Vendredi"/>
+                                <field name="day_5" widget="html" string="Samedi"/>
+                            </tree>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fsjest_timetable_grid_wizard" model="ir.actions.act_window">
+            <field name="name">Timetable Grid</field>
+            <field name="res_model">fsjest.timetable_grid_wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+        </record>
+
+        <record id="view_fsjest_teacher_availability_wizard_form" model="ir.ui.view">
+            <field name="name">fsjest.teacher_availability_wizard.form</field>
+            <field name="model">fsjest.teacher_availability_wizard</field>
+            <field name="arch" type="xml">
+                <form string="Teacher Availability">
+                    <sheet>
+                        <group>
+                            <field name="semester_id"/>
+                            <field name="week_pattern_id"/>
+                            <field name="teacher_id"/>
+                        </group>
+                        <group>
+                            <field name="show_draft"/>
+                            <field name="show_published"/>
+                            <field name="include_dated"/>
+                        </group>
+
+                        <field name="line_ids" nolabel="1">
+                            <tree create="0" edit="0" delete="0">
+                                <field name="slot_id"/>
+                                <field name="day_0" widget="html" string="Lundi"/>
+                                <field name="day_1" widget="html" string="Mardi"/>
+                                <field name="day_2" widget="html" string="Mercredi"/>
+                                <field name="day_3" widget="html" string="Jeudi"/>
+                                <field name="day_4" widget="html" string="Vendredi"/>
+                                <field name="day_5" widget="html" string="Samedi"/>
+                            </tree>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fsjest_teacher_availability_wizard" model="ir.actions.act_window">
+            <field name="name">Teacher Availability</field>
+            <field name="res_model">fsjest.teacher_availability_wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+        </record>
+
+        <record id="view_fsjest_time_slot_form" model="ir.ui.view">
+            <field name="name">fsjest.time_slot.form</field>
+            <field name="model">fsjest.time_slot</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="name"/>
+                            <field name="start_hour"/>
+                            <field name="end_hour"/>
+                            <field name="duration_minutes" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_week_pattern_tree" model="ir.ui.view">
+            <field name="name">fsjest.week_pattern.tree</field>
+            <field name="model">fsjest.week_pattern</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="semester_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_week_pattern_form" model="ir.ui.view">
+            <field name="name">fsjest.week_pattern.form</field>
+            <field name="model">fsjest.week_pattern</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="semester_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_academic_day_tree" model="ir.ui.view">
+            <field name="name">fsjest.academic_day.tree</field>
+            <field name="model">fsjest.academic_day</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="date"/>
+                    <field name="semester_id"/>
+                    <field name="week_pattern_id"/>
+                    <field name="is_open"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_academic_day_form" model="ir.ui.view">
+            <field name="name">fsjest.academic_day.form</field>
+            <field name="model">fsjest.academic_day</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="date"/>
+                            <field name="semester_id"/>
+                            <field name="week_pattern_id"/>
+                            <field name="is_open"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_academic_element_tree" model="ir.ui.view">
+            <field name="name">fsjest.academic_element.tree</field>
+            <field name="model">fsjest.academic_element</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="program_id"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="category"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_academic_element_form" model="ir.ui.view">
+            <field name="name">fsjest.academic_element.form</field>
+            <field name="model">fsjest.academic_element</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="program_id"/>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="category"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_program_tree" model="ir.ui.view">
+            <field name="name">fsjest.program.tree</field>
+            <field name="model">fsjest.program</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="color" widget="color_picker"/>
+                    <field name="department_id"/>
+                    <field name="coordinator_teacher_id"/>
+                    <field name="responsible_teacher_id"/>
+                    <field name="module_count"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_program_form" model="ir.ui.view">
+            <field name="name">fsjest.program.form</field>
+            <field name="model">fsjest.program</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="department_id"/>
+                            <field name="coordinator_teacher_id"/>
+                            <field name="responsible_teacher_id"/>
+                            <field name="module_count" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="module_ids" readonly="1">
+                                <tree>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <group>
+                            <field name="room_assignment_ids">
+                                <tree editable="bottom">
+                                    <field name="semester_id"/>
+                                    <field name="room_id"/>
+                                    <field name="room_type" readonly="1"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_curriculum_line_tree" model="ir.ui.view">
+            <field name="name">fsjest.curriculum_line.tree</field>
+            <field name="model">fsjest.curriculum_line</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="scope"/>
+                    <field name="program_id"/>
+                    <field name="master_id"/>
+                    <field name="semester_id"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="hours_course"/>
+                    <field name="hours_td"/>
+                    <field name="hours_eval"/>
+                    <field name="hours_total"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_curriculum_line_form" model="ir.ui.view">
+            <field name="name">fsjest.curriculum_line.form</field>
+            <field name="model">fsjest.curriculum_line</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="scope"/>
+                            <field name="program_id" invisible="scope != 'license'"/>
+                            <field name="master_id" invisible="scope != 'master'"/>
+                            <field name="semester_id"/>
+                            <field name="code"/>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="hours_course"/>
+                            <field name="hours_td"/>
+                            <field name="hours_eval"/>
+                            <field name="hours_total" readonly="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Assignments">
+                                <field name="assignment_ids">
+                                    <tree editable="bottom">
+                                        <field name="curriculum_line_id" invisible="1"/>
+                                        <field name="teacher_id" domain="[('fsjest_is_teacher','=',True),('allowed_curriculum_line_ids','in',[curriculum_line_id])]"/>
+                                        <field name="share"/>
+                                        <field name="hours_course" readonly="1"/>
+                                        <field name="hours_td" readonly="1"/>
+                                        <field name="hours_eval" readonly="1"/>
+                                        <field name="hours_total" readonly="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_teaching_assignment_tree" model="ir.ui.view">
+            <field name="name">fsjest.teaching_assignment.tree</field>
+            <field name="model">fsjest.teaching_assignment</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="scope"/>
+                    <field name="program_id"/>
+                    <field name="master_id"/>
+                    <field name="semester_id"/>
+                    <field name="curriculum_line_id"/>
+                    <field name="teacher_id" domain="[('fsjest_is_teacher','=',True),('allowed_curriculum_line_ids','in',[curriculum_line_id])]"/>
+                    <field name="share"/>
+                    <field name="hours_course"/>
+                    <field name="hours_td"/>
+                    <field name="hours_eval"/>
+                    <field name="hours_total"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_generate_license_curriculum_wizard_form" model="ir.ui.view">
+            <field name="name">fsjest.generate_license_curriculum_wizard.form</field>
+            <field name="model">fsjest.generate_license_curriculum_wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="overwrite_existing"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_teaching_assignment_form" model="ir.ui.view">
+            <field name="name">fsjest.teaching_assignment.form</field>
+            <field name="model">fsjest.teaching_assignment</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="curriculum_line_id"/>
+                            <field name="teacher_id" domain="[('fsjest_is_teacher','=',True),('allowed_curriculum_line_ids','in',[curriculum_line_id])]"/>
+                            <field name="share"/>
+                        </group>
+                        <group>
+                            <field name="hours_course" readonly="1"/>
+                            <field name="hours_td" readonly="1"/>
+                            <field name="hours_eval" readonly="1"/>
+                            <field name="hours_total" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_teacher_rate_tree" model="ir.ui.view">
+            <field name="name">fsjest.teacher_rate.tree</field>
+            <field name="model">fsjest.teacher_rate</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="teaching_type"/>
+                    <field name="teacher_id"/>
+                    <field name="teacher_status"/>
+                    <field name="rate"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_teacher_rate_form" model="ir.ui.view">
+            <field name="name">fsjest.teacher_rate.form</field>
+            <field name="model">fsjest.teacher_rate</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="teaching_type"/>
+                            <field name="teacher_id"/>
+                            <field name="teacher_status"/>
+                            <field name="rate"/>
+                            <field name="active"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_teacher_payment_wizard_form" model="ir.ui.view">
+            <field name="name">fsjest.teacher_payment_wizard.form</field>
+            <field name="model">fsjest.teacher_payment_wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="scope"/>
+                            <field name="program_id" invisible="scope != 'license'"/>
+                            <field name="master_id" invisible="scope != 'master'"/>
+                            <field name="semester_id"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="total_amount" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="line_ids" readonly="1">
+                                <tree>
+                                    <field name="teacher_id"/>
+                                    <field name="teacher_status"/>
+                                    <field name="hours_course"/>
+                                    <field name="rate_course"/>
+                                    <field name="amount_course"/>
+                                    <field name="hours_td"/>
+                                    <field name="rate_td"/>
+                                    <field name="amount_td"/>
+                                    <field name="amount_total"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_group_tree" model="ir.ui.view">
+            <field name="name">fsjest.group.tree</field>
+            <field name="model">fsjest.group</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="semester_id"/>
+                    <field name="parent_id"/>
+                    <field name="group_type"/>
+                    <field name="size"/>
+                    <field name="student_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_group_form" model="ir.ui.view">
+            <field name="name">fsjest.group.form</field>
+            <field name="model">fsjest.group</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button
+                            name="%(fsjest_timetable.report_timetable_group)d"
+                            type="action"
+                            string="Emploi du temps (PDF)"
+                            groups="fsjest_timetable.group_planning_manager"
+                        />
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="semester_id"/>
+                            <field name="parent_id"/>
+                            <field name="group_type"/>
+                            <field name="size"/>
+                            <field name="student_count" readonly="1"/>
+                            <field name="student_partner_ids" widget="many2many_tags"/>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_room_tree" model="ir.ui.view">
+            <field name="name">fsjest.room.tree</field>
+            <field name="model">fsjest.room</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="room_type"/>
+                    <field name="capacity"/>
+                    <field name="state"/>
+                    <field name="location"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_room_form" model="ir.ui.view">
+            <field name="name">fsjest.room.form</field>
+            <field name="model">fsjest.room</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="room_type"/>
+                            <field name="capacity"/>
+                            <field name="state"/>
+                            <field name="location"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_teacher_unavailability_tree" model="ir.ui.view">
+            <field name="name">fsjest.teacher_unavailability.tree</field>
+            <field name="model">fsjest.teacher_unavailability</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="teacher_id"/>
+                    <field name="week_pattern_id"/>
+                    <field name="weekday"/>
+                    <field name="time_slot_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_teacher_unavailability_form" model="ir.ui.view">
+            <field name="name">fsjest.teacher_unavailability.form</field>
+            <field name="model">fsjest.teacher_unavailability</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="teacher_id"/>
+                            <field name="week_pattern_id"/>
+                            <field name="weekday"/>
+                            <field name="time_slot_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_session_tree" model="ir.ui.view">
+            <field name="name">fsjest.session.tree</field>
+            <field name="model">fsjest.session</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="semester_id"/>
+                    <field name="session_kind"/>
+                    <field name="planning_mode"/>
+                    <field name="week_pattern_id"/>
+                    <field name="weekday"/>
+                    <field name="slot_id"/>
+                    <field name="date"/>
+                    <field name="room_id"/>
+                    <field name="state"/>
+                    <field name="is_published"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_session_form" model="ir.ui.view">
+            <field name="name">fsjest.session.form</field>
+            <field name="model">fsjest.session</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button
+                            name="action_publish"
+                            type="object"
+                            string="Publier"
+                            class="btn-primary"
+                            groups="fsjest_timetable.group_planning_manager"
+                        />
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="semester_id"/>
+                            <field name="element_id"/>
+                            <field name="session_kind"/>
+                            <field name="teacher_ids" widget="many2many_tags"/>
+                            <field name="group_ids" widget="many2many_tags"/>
+                            <field name="available_room_ids" invisible="1"/>
+                            <field name="room_id" domain="[('id','in', available_room_ids)]"/>
+                        </group>
+                        <group>
+                            <field name="planning_mode"/>
+                            <field name="week_pattern_id" invisible="planning_mode != 'pattern'"/>
+                            <field name="weekday" invisible="planning_mode != 'pattern'"/>
+                            <field name="slot_id"/>
+                            <field name="date" invisible="planning_mode != 'dated'"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="is_published" readonly="1"/>
+                            <field name="override_conflict" groups="fsjest_timetable.group_planning_manager"/>
+                            <field name="override_reason" groups="fsjest_timetable.group_planning_manager"/>
+                            <field name="force_teacher_competence" groups="fsjest_timetable.group_planning_manager"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_publication_tree" model="ir.ui.view">
+            <field name="name">fsjest.publication.tree</field>
+            <field name="model">fsjest.publication</field>
+            <field name="arch" type="xml">
+                <tree create="0" edit="0" delete="0">
+                    <field name="name"/>
+                    <field name="semester_id"/>
+                    <field name="version"/>
+                    <field name="state"/>
+                    <field name="published_at"/>
+                    <field name="published_by"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_publication_form" model="ir.ui.view">
+            <field name="name">fsjest.publication.form</field>
+            <field name="model">fsjest.publication</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="semester_id" readonly="1"/>
+                            <field name="version" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                            <field name="published_at" readonly="1"/>
+                            <field name="published_by" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_fsjest_session_published_tree" model="ir.ui.view">
+            <field name="name">fsjest.session_published.tree</field>
+            <field name="model">fsjest.session_published</field>
+            <field name="arch" type="xml">
+                <tree create="0" edit="0" delete="0">
+                    <field name="publication_id"/>
+                    <field name="semester_id"/>
+                    <field name="session_kind"/>
+                    <field name="planning_mode"/>
+                    <field name="week_pattern_id"/>
+                    <field name="weekday"/>
+                    <field name="slot_id"/>
+                    <field name="date"/>
+                    <field name="room_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fsjest_session_published_form" model="ir.ui.view">
+            <field name="name">fsjest.session_published.form</field>
+            <field name="model">fsjest.session_published</field>
+            <field name="arch" type="xml">
+                <form create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <field name="publication_id" readonly="1"/>
+                            <field name="semester_id" readonly="1"/>
+                            <field name="name" readonly="1"/>
+                            <field name="element_id" readonly="1"/>
+                            <field name="session_kind" readonly="1"/>
+                            <field name="teacher_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="group_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="room_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="planning_mode" readonly="1"/>
+                            <field name="week_pattern_id" readonly="1"/>
+                            <field name="weekday" readonly="1"/>
+                            <field name="slot_id" readonly="1"/>
+                            <field name="date" readonly="1"/>
+                            <field name="date_start" readonly="1"/>
+                            <field name="date_end" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fsjest_session_published" model="ir.actions.act_window">
+            <field name="name">Sessions (Published)</field>
+            <field name="res_model">fsjest.session_published</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="view_fsjest_session_published_pivot" model="ir.ui.view">
+            <field name="name">fsjest.session_published.pivot</field>
+            <field name="model">fsjest.session_published</field>
+            <field name="arch" type="xml">
+                <pivot>
+                    <field name="room_id" type="row"/>
+                    <field name="slot_id" type="col"/>
+                    <field name="weekday" type="col"/>
+                    <field name="id" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="view_fsjest_session_published_graph" model="ir.ui.view">
+            <field name="name">fsjest.session_published.graph</field>
+            <field name="model">fsjest.session_published</field>
+            <field name="arch" type="xml">
+                <graph type="bar">
+                    <field name="room_id" type="row"/>
+                    <field name="id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_fsjest_dashboard_room_occupancy" model="ir.actions.act_window">
+            <field name="name">Dashboard: Room Occupancy</field>
+            <field name="res_model">fsjest.session_published</field>
+            <field name="view_mode">pivot,graph</field>
+        </record>
+
+        <record id="action_fsjest_session" model="ir.actions.act_window">
+            <field name="name">Sessions (Draft)</field>
+            <field name="res_model">fsjest.session</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_fsjest_root" name="Timetable" sequence="10"/>
+        <menuitem id="menu_fsjest_planning" name="Planning" parent="menu_fsjest_root" sequence="10"/>
+        <menuitem id="menu_fsjest_sessions" name="Sessions" parent="menu_fsjest_planning" action="action_fsjest_session" sequence="10"/>
+
+        <menuitem id="menu_fsjest_config" name="Configuration" parent="menu_fsjest_root" sequence="20"/>
+        <menuitem id="menu_fsjest_config_academic" name="Academic" parent="menu_fsjest_config" sequence="10"/>
+        <menuitem id="menu_fsjest_config_planning" name="Planning" parent="menu_fsjest_config" sequence="20"/>
+
+        <record id="action_fsjest_semester" model="ir.actions.act_window">
+            <field name="name">Semesters</field>
+            <field name="res_model">fsjest.semester</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_semesters" name="Semesters" parent="menu_fsjest_config_academic" action="action_fsjest_semester" sequence="10"/>
+
+        <record id="action_fsjest_academic_element" model="ir.actions.act_window">
+            <field name="name">Academic Elements</field>
+            <field name="res_model">fsjest.academic_element</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_academic_elements" name="Academic Elements" parent="menu_fsjest_config_academic" action="action_fsjest_academic_element" sequence="15"/>
+
+        <record id="action_fsjest_program" model="ir.actions.act_window">
+            <field name="name">Programs</field>
+            <field name="res_model">fsjest.program</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_programs" name="Programs" parent="menu_fsjest_config_academic" action="action_fsjest_program" sequence="11"/>
+
+        <record id="action_fsjest_curriculum_line" model="ir.actions.act_window">
+            <field name="name">Curriculum Hours</field>
+            <field name="res_model">fsjest.curriculum_line</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[("scope","=","license")]</field>
+        </record>
+        <menuitem id="menu_fsjest_curriculum_lines" name="Curriculum Hours" parent="menu_fsjest_config_academic" action="action_fsjest_curriculum_line" sequence="12"/>
+
+        <record id="action_fsjest_master_curriculum_line" model="ir.actions.act_window">
+            <field name="name">Master Curriculum Hours</field>
+            <field name="res_model">fsjest.curriculum_line</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[("scope","=","master")]</field>
+            <field name="context">{"default_scope": "master"}</field>
+        </record>
+        <menuitem id="menu_fsjest_master_curriculum_lines" name="Master Curriculum Hours" parent="menu_fsjest_config_academic" action="action_fsjest_master_curriculum_line" sequence="13"/>
+
+        <record id="action_fsjest_teaching_assignment" model="ir.actions.act_window">
+            <field name="name">Teaching Assignments</field>
+            <field name="res_model">fsjest.teaching_assignment</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_teaching_assignments" name="Teaching Assignments" parent="menu_fsjest_config_academic" action="action_fsjest_teaching_assignment" sequence="13"/>
+
+        <record id="action_fsjest_teacher_rate" model="ir.actions.act_window">
+            <field name="name">Teacher Rates</field>
+            <field name="res_model">fsjest.teacher_rate</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_teacher_rates" name="Teacher Rates" parent="menu_fsjest_config_academic" action="action_fsjest_teacher_rate" sequence="14"/>
+
+        <record id="action_fsjest_generate_license_curriculum_wizard" model="ir.actions.act_window">
+            <field name="name">Generate Licence Curriculum</field>
+            <field name="res_model">fsjest.generate_license_curriculum_wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem
+            id="menu_fsjest_generate_license_curriculum"
+            name="Generate Licence Curriculum"
+            parent="menu_fsjest_config_planning"
+            action="action_fsjest_generate_license_curriculum_wizard"
+            sequence="14"
+        />
+
+        <record id="action_fsjest_teacher_payment_wizard" model="ir.actions.act_window">
+            <field name="name">Teacher Payment (Semester)</field>
+            <field name="res_model">fsjest.teacher_payment_wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+        </record>
+
+        <record id="action_fsjest_group" model="ir.actions.act_window">
+            <field name="name">Groups</field>
+            <field name="res_model">fsjest.group</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_groups" name="Groups" parent="menu_fsjest_config_academic" action="action_fsjest_group" sequence="20"/>
+
+        <record id="action_fsjest_room" model="ir.actions.act_window">
+            <field name="name">Rooms</field>
+            <field name="res_model">fsjest.room</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_rooms" name="Rooms" parent="menu_fsjest_config_academic" action="action_fsjest_room" sequence="30"/>
+
+        <record id="action_fsjest_time_slot" model="ir.actions.act_window">
+            <field name="name">Time Slots</field>
+            <field name="res_model">fsjest.time_slot</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_time_slots" name="Time Slots" parent="menu_fsjest_config_planning" action="action_fsjest_time_slot" sequence="10"/>
+
+        <menuitem
+            id="menu_fsjest_generate_time_slots"
+            name="Generate 09:00-17:00 Slots"
+            parent="menu_fsjest_config_planning"
+            action="action_fsjest_generate_time_slots_wizard"
+            sequence="11"
+        />
+
+        <menuitem
+            id="menu_fsjest_demo_data"
+            name="Generate Demo Data"
+            parent="menu_fsjest_config_planning"
+            action="action_fsjest_demo_data_wizard"
+            sequence="12"
+        />
+
+        <menuitem
+            id="menu_fsjest_demo_master_data"
+            name="Generate Demo Masters"
+            parent="menu_fsjest_config_planning"
+            action="action_fsjest_demo_master_data_wizard"
+            sequence="13"
+        />
+
+        <menuitem
+            id="menu_fsjest_masters"
+            name="Masters"
+            parent="menu_fsjest_planning"
+            action="action_fsjest_master"
+            sequence="13"
+        />
+
+        <menuitem
+            id="menu_fsjest_master_sessions"
+            name="Master Sessions"
+            parent="menu_fsjest_planning"
+            action="action_fsjest_master_session"
+            sequence="14"
+        />
+
+        <menuitem
+            id="menu_fsjest_timetable_grid"
+            name="Timetable Grid"
+            parent="menu_fsjest_planning"
+            action="action_fsjest_timetable_grid_wizard"
+            sequence="11"
+        />
+
+        <menuitem
+            id="menu_fsjest_teacher_availability"
+            name="Teacher Availability"
+            parent="menu_fsjest_planning"
+            action="action_fsjest_teacher_availability_wizard"
+            sequence="12"
+        />
+
+        <menuitem
+            id="menu_fsjest_teacher_payment"
+            name="Teacher Payment (Semester)"
+            parent="menu_fsjest_planning"
+            action="action_fsjest_teacher_payment_wizard"
+            sequence="17"
+        />
+
+        <record id="action_fsjest_week_pattern" model="ir.actions.act_window">
+            <field name="name">Week Patterns</field>
+            <field name="res_model">fsjest.week_pattern</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_week_patterns" name="Week Patterns" parent="menu_fsjest_config_planning" action="action_fsjest_week_pattern" sequence="20"/>
+
+        <record id="action_fsjest_academic_day" model="ir.actions.act_window">
+            <field name="name">Academic Days</field>
+            <field name="res_model">fsjest.academic_day</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_academic_days" name="Academic Days" parent="menu_fsjest_config_planning" action="action_fsjest_academic_day" sequence="30"/>
+
+        <record id="action_fsjest_teacher_unavailability" model="ir.actions.act_window">
+            <field name="name">Teacher Unavailabilities</field>
+            <field name="res_model">fsjest.teacher_unavailability</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_teacher_unavailabilities" name="Teacher Unavailabilities" parent="menu_fsjest_config_planning" action="action_fsjest_teacher_unavailability" sequence="40"/>
+
+        <record id="action_fsjest_publication" model="ir.actions.act_window">
+            <field name="name">Publications</field>
+            <field name="res_model">fsjest.publication</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_publications" name="Publications" parent="menu_fsjest_planning" action="action_fsjest_publication" sequence="20"/>
+
+        <menuitem
+            id="menu_fsjest_sessions_published"
+            name="Sessions (Published)"
+            parent="menu_fsjest_planning"
+            action="action_fsjest_session_published"
+            sequence="15"
+        />
+
+        <menuitem
+            id="menu_fsjest_dashboard_room_occupancy"
+            name="Dashboard: Room Occupancy"
+            parent="menu_fsjest_planning"
+            action="action_fsjest_dashboard_room_occupancy"
+            sequence="16"
+            groups="fsjest_timetable.group_planning_manager"
+        />
+
+        <record id="action_fsjest_change_request" model="ir.actions.act_window">
+            <field name="name">Change Requests</field>
+            <field name="res_model">fsjest.change_request</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_fsjest_change_requests" name="Change Requests" parent="menu_fsjest_planning" action="action_fsjest_change_request" sequence="30"/>
+
+    </data>
+</odoo>

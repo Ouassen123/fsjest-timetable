@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="rule_teacher_session_published" model="ir.rule">
+            <field name="name">Teacher: published sessions</field>
+            <field name="model_id" ref="model_fsjest_session_published"/>
+            <field name="groups" eval="[(4, ref('fsjest_timetable.group_fsjest_teacher_portal'))]"/>
+            <field name="domain_force">[("teacher_ids", "in", [user.partner_id.id])]</field>
+        </record>
+
+        <record id="rule_student_session_published" model="ir.rule">
+            <field name="name">Student: published sessions</field>
+            <field name="model_id" ref="model_fsjest_session_published"/>
+            <field name="groups" eval="[(4, ref('fsjest_timetable.group_fsjest_student_portal'))]"/>
+            <field name="domain_force">[("group_ids.student_partner_ids", "in", [user.partner_id.id])]</field>
+        </record>
+
+        <record id="rule_teacher_change_request" model="ir.rule">
+            <field name="name">Teacher: own change requests</field>
+            <field name="model_id" ref="model_fsjest_change_request"/>
+            <field name="groups" eval="[(4, ref('fsjest_timetable.group_fsjest_teacher_portal'))]"/>
+            <field name="domain_force">[("requester_id", "=", user.partner_id.id)]</field>
+        </record>
+    </data>
+</odoo>
